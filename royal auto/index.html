@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Motors - Премиальные автомобили</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Royal Motors">
+                
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#cars">Автомобили</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button id="login-btn">Вход</button>
+                <button id="register-btn">Регистрация</button>
+                <button id="logout-btn" style="display: none;">Выход</button>
+                <span id="user-greeting" style="display: none;"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Модальные окна для авторизации -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Вход</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit">Войти</button>
+            </form>
+            <p id="login-error" class="error-message"></p>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Имя:</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль:</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            <p id="register-error" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Главный баннер -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Премиальные автомобили</h1>
+            <p>Ощутите роскошь и мощность с нашими эксклюзивными моделями</p>
+            <a href="#cars" class="btn">Посмотреть коллекцию</a>
+        </div>
+    </section>
+
+    <!-- Каталог автомобилей -->
+    <section id="cars" class="cars-section">
+        <div class="container">
+            <h2>Наши автомобили</h2>
+            <div class="cars-grid" id="cars-container">
+                <!-- Автомобили будут загружены через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно автомобиля -->
+    <div id="car-modal" class="modal">
+        <div class="modal-content car-modal-content">
+            <span class="close">&times;</span>
+            <div class="car-gallery">
+                <div class="main-image-container">
+                    <img id="main-car-image" src="" alt="Автомобиль">
+                    <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="thumbnails" id="thumbnails-container">
+                    <!-- Миниатюры будут загружены через JS -->
+                </div>
+            </div>
+            <div class="car-details">
+                <h2 id="car-title"></h2>
+                <p id="car-price"></p>
+                <p id="car-description"></p>
+                <div class="car-specs">
+                    <div class="spec">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span id="car-engine"></span>
+                    </div>
+                    <div class="spec">
+                        <i class="fas fa-bolt"></i>
+                        <span id="car-hp"></span>
+                    </div>
+                    <div class="spec">
+                        <i class="fas fa-clock"></i>
+                        <span id="car-acceleration"></span>
+                    </div>
+                </div>
+                <button class="btn test-drive-btn">Записаться на тест-драйв</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- О нас -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>О компании Royal Motors</h2>
+            <p>Royal Motors - это эксклюзивный дилер премиальных автомобилей с более чем 20-летним опытом на рынке. Мы предлагаем только лучшие модели от ведущих мировых производителей.</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Довольных клиентов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Эксклюзивных моделей</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">20</span>
+                    <span class="stat-label">Лет на рынке</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>г. Москва, ул. Премиальная, 1</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+7 (495) 123-45-67</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@royalmotors.ru</span>
+                </div>
+            </div>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.373789919038!2d37.61842331593077!3d55.75170598055291!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5a738fa419%3A0x7c347d506f52311!2z0JrRgNCw0YHQvdCw0Y8g0J_RgNC10YHQvdC40LbQsNGA0LjRjw!5e0!3m2!1sru!2sru!4v1620000000000!5m2!1sru!2sru" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Royal Motors</h3>
+                    <p>Эксклюзивные автомобили для ценителей роскоши и качества.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Меню</h3>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#cars">Автомобили</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Москва, ул. Премиальная, 1</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@royalmotors.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Соцсети</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Royal Motors. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
